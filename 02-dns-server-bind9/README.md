@@ -103,7 +103,26 @@ Original exported configuration files (preserved as supplied):
 - The forward zone contains a duplicate, identical client A record. It is redundant, not a conflicting address.
 - The forwarders block is commented out. External recursive resolution was not verified; the local authoritative DNS results do not depend on it.
 - This is a lab configuration, not a hardened production deployment. Before deployment on an untrusted network, restrict query and recursion access to intended clients (or disable recursion for an authoritative-only server), restrict listening interfaces as appropriate, and review firewall rules.
-- Verification screenshots are pending publication.
+
+## Verification screenshots
+
+| Evidence | Screenshot |
+|---|---|
+| Forward and reverse zone validation | [named-checkconf -z](zone-validation.png) |
+| BIND9 service after reboot | [Service status](02-bind9-service.png) |
+| Client DNS configuration | [Resolver status](03-client-resolver.png) |
+| Name resolution and connectivity after reboot | [Ping: 4/4 replies](04-ping-after-reboot.png) |
+| Authoritative forward DNS response | [A record lookup](05-forward-lookup.png) |
+| Reverse DNS response for the server | [Server PTR records](06-reverse-server.png) |
+| Reverse DNS response for the client | [Client PTR record](07-reverse-client.png) |
+
+### Forward resolution
+
+![Authoritative DNS response](05-forward-lookup.png)
+
+### Connectivity after reboot
+
+![Successful ping after reboot](04-ping-after-reboot.png)
 
 ## Summary
 
