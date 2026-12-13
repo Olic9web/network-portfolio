@@ -91,7 +91,19 @@ External recursive DNS resolution is not established by these tests.
 
 ## Configuration artifacts
 
-The original BIND9 configuration files and verification screenshots are pending review before publication.
+Original exported configuration files (preserved as supplied):
+
+- [named.conf.options](configs/named.conf.options)
+- [named.conf.local](configs/named.conf.local)
+- [Forward zone](configs/db.codeby.lessons)
+- [Reverse zone](configs/db.1.168.192)
+
+### Review notes and limitations
+
+- The forward zone contains a duplicate, identical client A record. It is redundant, not a conflicting address.
+- The forwarders block is commented out. External recursive resolution was not verified; the local authoritative DNS results do not depend on it.
+- This is a lab configuration, not a hardened production deployment. Before deployment on an untrusted network, restrict query and recursion access to intended clients (or disable recursion for an authoritative-only server), restrict listening interfaces as appropriate, and review firewall rules.
+- Verification screenshots are pending publication.
 
 ## Summary
 
