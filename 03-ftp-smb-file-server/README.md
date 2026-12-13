@@ -1,5 +1,7 @@
 # Project 03: FTP and SMB File Server
 
+**Lab 18 · 13 December 2026**
+
 ## Objective
 
 Extend the [previous DNS lab](../02-dns-server-bind9) with FTP and SMB services, verify file access, and troubleshoot Linux permissions.
@@ -21,6 +23,10 @@ flowchart TD
     S --- R["private: /samba/private"]
 ```
 
+![Logical topology](topology/network.svg)
+
+The server and client addresses are visible in the FTP connection and Samba service evidence. The SVG is a logical diagram; the physical topology and actual listening ports were not independently verified in the captured screenshots.
+
 ## FTP configuration
 
 Original configuration: [vsftpd.conf](configs/vsftpd.conf).
@@ -29,7 +35,18 @@ Original configuration: [vsftpd.conf](configs/vsftpd.conf).
 - Local Linux user authentication enabled.
 - Global write access is not enabled; TLS is disabled.
 
-Verified successful local-user login, directory listing and download of a 16-byte test file using extended passive mode (EPSV). The server returned `226 Transfer complete`.
+Verified directory listing and download of a 16-byte test file using extended passive mode (EPSV) and binary mode. The server returned `226 Transfer complete`. The remote working directory was `/home/olic9`, consistent with the local account; the precise login exchange is not captured.
+
+```bash
+# Server
+sudo systemctl status vsftpd
+echo "FTP test CODEBY" > /home/olic9/ftp-test.txt
+
+# Client
+ftp 192.168.1.241
+```
+
+FTP session commands: `pwd`, `dir`, `get ftp-test.txt`.
 
 ## Samba configuration
 
@@ -51,7 +68,7 @@ The name `publick` is preserved from the original lab configuration. The user `u
 | Private SMB directory returned Permission denied when creating a folder | Directory mode 0755 prevented group writes | Set mode 2770 on /samba/private |
 | Local non-member could not list the private directory | Other-user permissions were removed | Used sudo for administrative verification; did not relax permissions |
 
-The private directory is owned by root:smbusers. The setgid bit enables group inheritance. The newly created test directory was observed on the server with ownership user1:smbusers.
+The private directory is owned by root:smbusers. The setgid bit enables group inheritance. The newly created `test` directory was observed on the server with ownership `user1:smbusers` and mode `2755` (`drwxr-sr-x`), so its group does not have write permission. Group inheritance and group write access are distinct.
 
 ## Verification
 
@@ -79,13 +96,13 @@ sudo ls -l /samba/private/
 
 ## Limitations and security notes
 
-FTP upload and guest SMB write access were not tested. A separate negative SMB authorization test after the permission change was not performed. Linux permission denial for a non-member was observed. Group inheritance does not guarantee group write permissions on new files or directories; creation masks should be reviewed for collaborative use.
+Anonymous FTP login rejection and FTP upload rejection are configured but were not separately verified. Guest SMB write access was not tested. A separate negative SMB authorization test after the permission change was not performed. Linux permission denial for a non-member was observed. Group inheritance does not guarantee group write permissions on new files or directories; creation masks should be reviewed for collaborative use.
 
 The configuration is for a trusted educational lab, not a production deployment. Plain FTP transmits credentials without TLS; use SFTP or appropriately configured FTPS for sensitive transfers. Restrict service access to intended clients and avoid exposing guest shares to untrusted networks.
 
 ## Evidence
 
-Verification screenshots are prepared for publication; image links will be added after the files are uploaded.
+The following evidence was captured on 13 December 2026: service status for vsftpd and smbd, FTP connection and directory listing, test file creation and retrieval, public SMB share and file access, private share directory, user group membership and filesystem permissions. The screenshots have been prepared separately; they are not yet published in this repository.
 
 ## Summary
 
