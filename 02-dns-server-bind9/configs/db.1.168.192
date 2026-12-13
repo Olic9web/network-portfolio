@@ -1,0 +1,26 @@
+;
+; BIND reverse data file for local loopback interface
+;
+$TTL	604800
+@       IN	SOA	ns1.codeby.lessons. admin.ns1.codeby.lessons. (
+			      2		; Serial
+			 604800		; Refresh
+			  86400		; Retry
+			2419200		; Expire
+			 604800 )	; Negative Cache TTL
+;
+
+
+        IN      NS      ns1.codeby.lessons.
+
+
+241     IN      PTR     ns1.codeby.lessons.
+241     IN      PTR     ftp.codeby.lessons.
+241     IN      PTR     smb.codeby.lessons.
+241     IN      PTR     web.codeby.lessons.
+241     IN      PTR     www.codeby.lessons.
+187     IN      PTR     client.codeby.lessons.
+
+
+
+
