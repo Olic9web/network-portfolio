@@ -102,7 +102,29 @@ The configuration is for a trusted educational lab, not a production deployment.
 
 ## Evidence
 
-The following evidence was captured on 13 December 2026: service status for vsftpd and smbd, FTP connection and directory listing, test file creation and retrieval, public SMB share and file access, private share directory, user group membership and filesystem permissions. The screenshots have been prepared separately; they are not yet published in this repository.
+All 11 verification screenshots captured on 13 December 2026 are available in [screenshots/](screenshots/).
+
+| # | Screenshot |
+|---|---|
+| 1 | [vsftpd service status](screenshots/01-vsftpd-status.png) |
+| 2 | [FTP connection](screenshots/02-ftp-connect.png) |
+| 3 | [FTP directory listing](screenshots/03-ftp-directory.png) |
+| 4 | [FTP download](screenshots/04-ftp-download.png) |
+| 5 | [Test file creation on server](screenshots/05-ftp-test-file.png) |
+| 6 | [Samba service status](screenshots/06-samba-status.png) |
+| 7 | [Public share listing](screenshots/07-public-share.png) |
+| 8 | [Public file opened](screenshots/08-public-file.png) |
+| 9 | [Private share listing](screenshots/09-private-share.png) |
+| 10 | [Private directory ownership and user group](screenshots/10-private-group.png) |
+| 11 | [Private directory permissions](screenshots/11-private-permissions.png) |
+
+### FTP download
+
+![Successful FTP download](screenshots/04-ftp-download.png)
+
+### Private SMB directory permissions
+
+![Private directory mode 2770](screenshots/11-private-permissions.png)
 
 ## Summary
 
