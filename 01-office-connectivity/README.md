@@ -1,32 +1,52 @@
-# Проект 01: Связность двух офисов
+# Project 01: Office Connectivity
 
-## Цель
-Настроить связь между двумя удаленными офисами (Офис А и Офис Б) через выделенный канал с использованием статической маршрутизации.
+## Objective
 
-## Использованные технологии
-*   IP-адресация и подсети (Subnetting)
-*   Статическая маршрутизация (Static Routing)
-*   Cisco Packet Tracer
+Connect two office LANs through a dedicated routed link using IPv4 static routing.
 
-## Топология и адресация
-![Топология сети](топология.jpg)
+## Lab environment
 
-| Устройство | Интерфейс | IP-адрес | Шлюз по умолчанию |
-| :--- | :--- | :--- | :--- |
-| PC0 (OFFICE А) | Fa0 | 192.168.1.10/24 | 192.168.1.1 |
-| Router1 | Gi0/0 | 192.168.1.1/24 | - |
-| Router1 | Gi0/1 | 10.0.0.1/24 | - |
-| Router2 | Gi0/0 | 10.0.0.2/24 | - |
-| Router2 | Gi0/1 | 192.168.3.1/24 | - |
-| PC1 (OFFICE B) | Fa0 | 192.168.3.10/24 | 192.168.3.1 |
+- Cisco Packet Tracer
+- IPv4 addressing and subnetting
+- Cisco IOS static routes
 
-## Конфигурация (ключевые команды)
+## Network topology
 
-**Router1 (OFFICE А):** `ip route 192.168.3.0 255.255.255.0 10.0.0.2`
+![Original lab topology](топология.jpg)
 
-**Router2 (OFFICE B):** `ip route 192.168.1.0 255.255.255.0 10.0.0.1`
+| Device | Interface | IPv4 address | Default gateway |
+|---|---|---|---|
+| PC0 (Office A) | Fa0 | 192.168.1.10/24 | 192.168.1.1 |
+| Router1 | Gi0/0 | 192.168.1.1/24 | — |
+| Router1 | Gi0/1 | 10.0.0.1/24 | — |
+| Router2 | Gi0/0 | 10.0.0.2/24 | — |
+| Router2 | Gi0/1 | 192.168.3.1/24 | — |
+| PC1 (Office B) | Fa0 | 192.168.3.10/24 | 192.168.3.1 |
 
-##  Результат
-![Результат пинга](пинг.jpg)
+## Configuration
 
-Пинг между OFFICE А и OFFICE B успешно проходит. TTL = 126 (пакет проходит через два маршрутизатора).
+- [Router1 configuration example](configs/Router1.txt)
+- [Router2 configuration example](configs/Router2.txt)
+
+These examples were reconstructed from the documented addressing and original static routes; they are not original running-configuration exports. Apply them to the corresponding interfaces and configure the PCs according to the table.
+
+## Verification
+
+The original lab documents successful ICMP connectivity between the offices. A received TTL of 126 is consistent with two routed hops if the sender's initial TTL was 128.
+
+Useful commands for repeat testing:
+
+```cisco
+show ip interface brief
+show ip route
+```
+
+From PC0: `ping 192.168.3.10`. From PC1: `ping 192.168.1.10`.
+
+## Evidence
+
+![Original ping result](пинг.jpg)
+
+## Security and limitations
+
+The exercise demonstrates basic routing, not WAN encryption or access control. The original Packet Tracer project file is not included; the reconstructed configuration examples have not been independently executed.

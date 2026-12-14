@@ -13,13 +13,15 @@ Configure remote administration on Cisco IOS and examine the security difference
 - Wireshark
 - OpenSSH client
 
+## Network topology
+
 ```mermaid
 flowchart LR
     C["Ubuntu client<br/>192.168.1.187"] ---|"192.168.1.0/24"| R["Cisco R1 · Fa0/0<br/>192.168.1.1"]
     C -->|"Telnet TCP 23 / SSH TCP 22"| R
 ```
 
-## Cisco configuration
+## Configuration
 
 The [sanitized running configuration](configs/R1.txt) contains the interface, local authentication, VTY and SSH settings. The lab password has been replaced with a placeholder.
 
@@ -48,8 +50,6 @@ Display filter:
 tcp.port == 23
 ```
 
-![Telnet traffic in Wireshark](01-telnet-wireshark.png)
-
 Telnet transmits application data without encryption. SSH provides encrypted remote administration. The original packet capture is not published because it may contain plaintext credentials.
 
 ## Verification
@@ -63,7 +63,11 @@ Telnet transmits application data without encryption. SSH provides encrypted rem
 
 An end-to-end SSH login after the final configuration change is not documented here.
 
-## Security notes
+## Evidence
+
+![Telnet traffic in Wireshark](01-telnet-wireshark.png)
+
+## Security and limitations
 
 This is an isolated educational lab. Telnet is enabled for demonstration only. Production management should use supported SSH algorithms, protected credentials, restricted management access and least privilege.
 
