@@ -112,6 +112,29 @@ A connection attempt from Windows failed with a destination-host-unreachable res
 
 This is an isolated educational lab, not a production configuration. Telnet is deliberately enabled to demonstrate the absence of encryption. In production, disable Telnet, use supported SSH algorithms, restrict management access, and use appropriately protected credentials with least privilege. Do not reuse the lab password or upload unredacted packet captures, private keys or authentication screenshots.
 
+## Evidence
+
+Screenshots captured during the lab on 14 December 2026:
+
+| # | Screenshot | What it demonstrates |
+|---|---|---|
+| 1 | [Telnet traffic in Wireshark](01-telnet-wireshark.png) | Bidirectional Telnet traffic between the client and R1 |
+| 2 | [SSH negotiation error](02-ssh-negotiation-error.png) | Legacy algorithm incompatibility |
+| 3 | [SSH authentication prompt](03-ssh-authentication-prompt.png) | Algorithm negotiation completed; successful authentication is not shown |
+| 4 | [Windows SSH connectivity test](04-windows-ssh-unreachable.png) | Destination host unreachable during TCP port 22 testing |
+
+### Telnet traffic capture
+
+![Telnet traffic in Wireshark](01-telnet-wireshark.png)
+
+### SSH troubleshooting
+
+![SSH negotiation error](02-ssh-negotiation-error.png)
+
+![SSH authentication prompt](03-ssh-authentication-prompt.png)
+
+![Windows connectivity test](04-windows-ssh-unreachable.png)
+
 ## Summary
 
 The lab demonstrates configuring Cisco remote access, inspecting Telnet traffic, comparing Telnet and SSH, and troubleshooting basic SSH connectivity with course materials and guidance.
