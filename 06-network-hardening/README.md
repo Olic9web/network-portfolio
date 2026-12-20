@@ -126,23 +126,23 @@ These snippets document the relevant controls rather than a complete device conf
 
 **1. DHCP Snooping bindings and sticky MAC addresses on SW2**
 
-![DHCP and Port Security](evidence/01-dhcp-port-security.webp)
+![DHCP and Port Security](evidence/01-dhcp-port-security-cropped.webp)
 
 **2. Dynamic ARP Inspection active on VLANs 10 and 20**
 
-![DAI status](evidence/02-dai.webp)
+![DAI status](evidence/02-dai-cropped.webp)
 
 **3. Successful ping tests and rejected user SSH connection**
 
-![Connectivity and management ACL](evidence/03-connectivity-acl.webp)
+![Connectivity and management ACL](evidence/03-connectivity-acl-cropped.webp)
 
 **4. Administrator SSH connection to SW1**
 
-![Administrator SSH](evidence/04-admin-ssh.webp)
+![Administrator SSH](evidence/04-admin-ssh-cropped.webp)
 
 **5. SSH status on R1**
 
-![Router SSH status](evidence/05-router-ssh.webp)
+![Router SSH status](evidence/05-router-ssh-cropped.webp)
 
 ## Limitations
 
