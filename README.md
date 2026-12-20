@@ -10,5 +10,6 @@ I am Olic9, building practical skills in computer networking, Linux administrati
 | [02 — Local DNS Server](02-dns-server-bind9/) | Ubuntu, BIND9, VirtualBox | Forward and reverse DNS resolution |
 | [03 — FTP and SMB File Server](03-ftp-smb-file-server/) | vsftpd, Samba, Linux | File services and access permissions |
 | [04 — Telnet and SSH Remote Access](04-telnet-ssh-remote-access/) | Cisco IOS, GNS3, Wireshark | Remote administration and traffic analysis |
+| [05 — ARP Spoofing](05-arp-spoofing/) | VirtualBox, Kali Linux, Wireshark, FTP | ARP trust, traffic analysis and mitigation |
 
 Each project includes its objectives, lab environment, topology, configuration and available verification evidence. These are educational environments, not production deployments.
